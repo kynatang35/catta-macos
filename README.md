@@ -1,0 +1,38 @@
+# Catta macOS
+
+将 [Catta](https://github.com/heavenambulance123/Catta) 改造为可在 Apple silicon Mac 上运行的桌面宠物应用。
+
+> 这是基于上游开源项目制作的独立 macOS 适配版本，并非原作者官方发布。Catta 原项目及其渲染器、角色素材版权归原作者 heavenambulance123 所有；上游 MIT 许可见 [`macOS/CattaMac/Resources/UPSTREAM-LICENSE`](macOS/CattaMac/Resources/UPSTREAM-LICENSE)。
+
+## 为什么做这个版本
+
+上游发布包提供的是 Windows 桌面应用，没有可直接运行的原生 macOS 程序。为了让 Mac 用户也能使用这只桌面打字猫，本项目保留 Catta 原有的 3D 渲染器与角色素材，另以 macOS 原生技术搭建窗口、菜单栏和系统权限适配层。
+
+## macOS 版改进
+
+- 使用 AppKit 与 WKWebView 封装为 Apple silicon 原生应用，渲染器和素材随应用本地打包。
+- 桌宠窗口背景透明，可置顶、拖动；提供菜单栏显示/隐藏、设置与退出入口。
+- 设置页适配屏幕尺寸，支持调整窗口大小和上下滚动；外观大小滑块实时缩放桌宠。
+- 提供“输入监控”权限入口以启用可选的键盘动画。只传递物理按键编号，不读取输入文字或记录按键历史。
+- 遵循 macOS 安全输入机制：密码框等安全输入场景下，系统会屏蔽全局按键监听。
+- 设置保存在本机，并提供可选的登录时启动设置。
+
+## 下载
+
+Apple silicon 预构建包：[`outputs/Catta-macOS-arm64.zip`](outputs/Catta-macOS-arm64.zip)
+
+应用最低支持 macOS 13。当前包为本地 ad-hoc 签名，未使用 Developer ID 签名或 Apple 公证；首次打开时 macOS 可能显示安全提示。
+
+## 从源码构建
+
+需要 Apple silicon Mac、macOS 13 或更新版本，以及 Xcode Command Line Tools（提供 Swift 编译器）。在仓库根目录运行：
+
+```sh
+macOS/CattaMac/build.sh
+```
+
+应用包会生成在 `outputs/Catta.app`。
+
+## 启用键盘动画
+
+点击菜单栏 Catta 图标 → **键盘监听权限…**，再到“系统设置 → 隐私与安全性 → 输入监控”中启用 Catta。此权限由用户自行决定是否授予。
