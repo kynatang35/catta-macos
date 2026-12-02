@@ -20,13 +20,13 @@
 
 ## 下载
 
-最新版本 **1.1.2**（2026-11-30）：
+最新版本 **1.1.7**（2026-12-02）：
 
-- [Apple silicon 安装包](Catta-macOS-arm64-v1.1.2.zip)
-- [1.1.2 源码包](Catta-macOS-source-v1.1.2.zip)
-- [1.1.2 更新说明](RELEASE_NOTES-v1.1.2.md)
+- [Apple silicon 安装包](Catta-macOS-arm64-v1.1.7.zip)
+- [1.1.7 源码包](Catta-macOS-source-v1.1.7.zip)
+- [1.1.7 更新说明](RELEASE_NOTES-v1.1.7.md)
 
-旧版安装包仍保留：[1.1.1](Catta-macOS-arm64-v1.1.1.zip) · [初始版](Catta-macOS-arm64.zip)。
+旧版安装包仍保留：[1.1.2](Catta-macOS-arm64-v1.1.2.zip) · [1.1.1](Catta-macOS-arm64-v1.1.1.zip) · [初始版](Catta-macOS-arm64.zip)。
 
 应用最低支持 macOS 13。当前包为本地 ad-hoc 签名，未使用 Developer ID 签名或 Apple 公证；首次打开时 macOS 可能显示安全提示。
 
@@ -48,4 +48,4 @@ macOS/CattaMac/build.sh
 
 ## 最近修复
 
-详见 [1.1.2 更新说明](RELEASE_NOTES-v1.1.2.md)。
+详见 [1.1.7 更新说明](RELEASE_NOTES-v1.1.7.md)。
